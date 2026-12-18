@@ -9,7 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.calendar import Calendar
 from app.db import engine, settings
 from app.handlers import handlers
-from app.routers import auth, bookings, resources
+from app.routers import auth, bookings, equipment, resources
 from app.services.bookings import expire
 
 
@@ -41,6 +41,7 @@ app = FastAPI(title="Бронирование переговорок", exception
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(resources.router, prefix="/api/v1")
 app.include_router(bookings.router, prefix="/api/v1")
+app.include_router(equipment.router, prefix="/api/v1")
 
 
 @app.get("/api/v1/health")

@@ -39,6 +39,8 @@ async def service_error(request, exc):
 async def validation_error(request, exc):
     details = []
     for item in exc.errors():
+        if item["type"] == "json_invalid":
+            return error("INVALID_REQUEST", "Некорректный JSON", [], 400)
         field = ".".join(str(part) for part in item["loc"][1:])
         details.append({"field": field, "issue": item["type"], "message": item["msg"]})
     return error("VALIDATION_ERROR", "Проверьте параметры запроса", details, 422)

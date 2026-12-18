@@ -55,5 +55,9 @@ async def cancel(booking_id: Id, user=Depends(current_user)):
 
 
 @router.get("/resources/{resource_id}/availability", response_model=Availability)
-async def availability(resource_id: Id, date: date, user=Depends(current_user)):
-    return await bookings.availability(resource_id, date)
+async def availability(
+    resource_id: Id,
+    day: date = Query(alias="date", gt=date.min, lt=date.max),
+    user=Depends(current_user),
+):
+    return await bookings.availability(resource_id, day)
